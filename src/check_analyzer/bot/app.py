@@ -45,8 +45,8 @@ async def run_bot(cfg: Config) -> None:
     allowed_users = collect_allowed_users(households_cfg)
     if not allowed_users:
         logger.warning(
-            "households.yaml: нет members ни в одном household — бот отклонит всех, "
-            "кроме /start и /whoami. Узнай свой user_id через /whoami и добавь в config."
+            "households.yaml: no members in any household — the bot will reject everyone "
+            "except /start and /whoami. Learn your user_id via /whoami and add it to config."
         )
     else:
         logger.info("allowlist: %d authorized user(s)", len(allowed_users))
@@ -92,7 +92,7 @@ async def run_bot(cfg: Config) -> None:
             n,
         )
         try:
-            await bot.send_message(series.source_chat_id, f"Получил {n} фото, обрабатываю…")
+            await bot.send_message(series.source_chat_id, f"Got {n} photo(s), processing…")
         except Exception:
             logger.exception("failed initial ack")
 
@@ -108,26 +108,26 @@ async def run_bot(cfg: Config) -> None:
                 )
             except Exception:
                 logger.exception("pipeline failed for series_id=%s", series.series_id)
-                await _safe_send(bot, series.source_chat_id, "Что-то пошло не так, не удалось обработать.")
+                await _safe_send(bot, series.source_chat_id, "Something went wrong, could not process the receipt.")
                 return
 
         if result.status == "duplicate":
-            await _safe_send(bot, series.source_chat_id, "Этот чек уже загружен.")
+            await _safe_send(bot, series.source_chat_id, "This receipt is already uploaded.")
             return
         if result.status == "failed":
-            await _safe_send(bot, series.source_chat_id, "Не удалось распарсить чек.")
+            await _safe_send(bot, series.source_chat_id, "Could not parse the receipt.")
             return
 
         e = result.extracted
         assert e is not None
         text = (
-            f"Чек принят: {e.shop_name}, {e.purchased_at:%d.%m.%Y}, "
-            f"{e.total} {e.currency}, {len(e.items)} позиций"
+            f"Receipt accepted: {e.shop_name}, {e.purchased_at:%d.%m.%Y}, "
+            f"{e.total} {e.currency}, {len(e.items)} item(s)"
         )
         if result.fx_to_eur is None and e.currency.upper() != "EUR":
-            text += f"\nКурс {e.currency}→EUR не найден — чек не войдёт в сводную аналитику в EUR."
+            text += f"\nFX rate {e.currency}→EUR not found — this receipt won't be included in the EUR analytics summary."
         if result.new_catalog_entries > 0:
-            text += f"\nНовых товаров в каталоге: {result.new_catalog_entries}"
+            text += f"\nNew products in catalog: {result.new_catalog_entries}"
         await _safe_send(bot, series.source_chat_id, text)
 
     buffer = SeriesBuffer(s3=s3, on_close=on_series_close)
@@ -135,13 +135,13 @@ async def run_bot(cfg: Config) -> None:
     @dp.message(CommandStart())
     async def on_start(msg: Message) -> None:
         await msg.answer(
-            "Привет! Я собираю чеки.\n\n"
-            "В этом чате пришли фото чека (одно или серию) — через 2 минуты "
-            "после последнего или по /done обработаю.\n\n"
-            "Команды:\n"
-            "/done — закрыть серию прямо сейчас\n"
-            "/categories — кандидаты в новые категории\n"
-            "/ask <вопрос> — аналитический запрос (например: /ask сколько я потратил на пиво в декабре)"
+            "Hi! I collect grocery receipts.\n\n"
+            "Send one or more photos of a receipt in this chat — I'll process them "
+            "2 minutes after the last photo, or when you send /done.\n\n"
+            "Commands:\n"
+            "/done — close the current series immediately\n"
+            "/categories — candidates for new categories\n"
+            "/ask <question> — analytics query (e.g.: /ask how much did I spend on beer in December)"
         )
 
     @dp.message(Command("whoami"))
@@ -156,7 +156,7 @@ async def run_bot(cfg: Config) -> None:
     async def on_done(msg: Message) -> None:
         series = await buffer.close_now(msg.from_user.id)
         if series is None:
-            await msg.answer("Открытой серии нет.")
+            await msg.answer("No open series.")
 
     @dp.message(Command("categories"), F.chat.type == ChatType.PRIVATE)
     async def on_categories(msg: Message) -> None:
@@ -166,15 +166,15 @@ async def run_bot(cfg: Config) -> None:
 
         candidates = await asyncio.to_thread(fetch)
         if not candidates:
-            await msg.answer("Пока нет кандидатов в новые категории.")
+            await msg.answer("No new category candidates yet.")
             return
 
-        lines = ["Кандидаты в новые категории (slug × частота — примеры):"]
+        lines = ["New category candidates (slug × count — examples):"]
         for slug, count, examples in candidates:
             lines.append(f"• {slug} × {count} — {', '.join(examples)}")
         lines.append(
-            "\nЧтобы одобрить — добавь строку в config/taxonomy.yaml, подними version "
-            "и перезапусти бота. Старые позиции в other останутся как есть."
+            "\nTo approve, add an entry to config/taxonomy.yaml, bump version "
+            "and restart the bot. Existing items in `other` will stay as they are."
         )
         await msg.answer("\n".join(lines))
 
@@ -183,8 +183,8 @@ async def run_bot(cfg: Config) -> None:
         question = (command.args or "").strip()
         if not question:
             await msg.answer(
-                "Пришли вопрос после /ask.\n"
-                "Пример: /ask сколько я потратил на пиво за декабрь 2026"
+                "Send your question after /ask.\n"
+                "Example: /ask how much did I spend on beer in December 2026"
             )
             return
 
@@ -196,8 +196,8 @@ async def run_bot(cfg: Config) -> None:
         )
         if scope is None:
             await msg.answer(
-                "Этот групповой чат не привязан к household. "
-                "Добавь chat_id в `chats` и список user_id в `members` в config/households.yaml."
+                "This group chat is not linked to a household. "
+                "Add its chat_id to `chats` and the member user_ids to `members` in config/households.yaml."
             )
             return
 
@@ -205,7 +205,7 @@ async def run_bot(cfg: Config) -> None:
             answer = await analyst.ask(question, scope)
         except Exception:
             logger.exception("analyst failed")
-            await msg.answer("Не получилось ответить, попробуй ещё раз.")
+            await msg.answer("Couldn't answer, please try again.")
             return
 
         await msg.answer(answer)
@@ -238,11 +238,11 @@ async def run_bot(cfg: Config) -> None:
                 await _safe_send(
                     bot,
                     msg.chat.id,
-                    "Фото получил. Жду продолжение чека — пришли следующие фото или "
-                    "/done. Без новых фото закрою серию через 2 минуты.",
+                    "Got the photo. Waiting for the rest of the receipt — send more photos or "
+                    "/done. Without new photos I'll close the series in 2 minutes.",
                 )
         except Exception:
-            await _safe_send(bot, msg.chat.id, "Не удалось сохранить фото. Попробуй ещё раз.")
+            await _safe_send(bot, msg.chat.id, "Failed to save the photo. Please try again.")
 
     @dp.message(F.photo, F.chat.type.in_({ChatType.GROUP, ChatType.SUPERGROUP}))
     async def on_photo_group(msg: Message) -> None:

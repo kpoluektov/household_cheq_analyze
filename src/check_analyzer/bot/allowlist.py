@@ -64,8 +64,8 @@ class AllowlistMiddleware(BaseMiddleware):
         if is_private or is_command:
             try:
                 await event.answer(
-                    f"Этот бот приватный. Твой user_id: {user_id}. "
-                    "Попроси владельца добавить тебя в household."
+                    f"This bot is private. Your user_id: {user_id}. "
+                    "Ask the owner to add you to a household."
                 )
             except Exception:
                 logger.exception("allowlist: failed to send rejection")

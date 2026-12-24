@@ -60,7 +60,7 @@ class Analyst:
 
     async def ask(self, question: str, scope_owner_ids: list[int]) -> str:
         if not scope_owner_ids:
-            return "Нет пользователей в скоупе запроса."
+            return "No users in the request scope."
 
         display_rate = await self._display_rate_from_eur()
         shops = await asyncio.to_thread(_fetch_shop_names, self._cfg)
@@ -89,7 +89,7 @@ class Analyst:
             tool_use = response.find_tool_use("run_sql")
             if tool_use is None:
                 text = response.extract_text()
-                return text or "Не получилось сформулировать ответ."
+                return text or "Couldn't formulate an answer."
 
             messages.append(AssistantMessage(content=response.content))
 
@@ -120,7 +120,7 @@ class Analyst:
                 )
             )
 
-        return "Не хватило шагов, чтобы ответить. Попробуй переформулировать."
+        return "Ran out of steps to answer. Try rephrasing the question."
 
     async def _display_rate_from_eur(self) -> Decimal:
         if self._cfg.analytics_currency.upper() == "EUR":

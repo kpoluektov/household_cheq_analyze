@@ -110,8 +110,8 @@ Send `/whoami` to the bot in DM or inside a group (the bot must be in the group 
 In DM with the bot:
 - Send one or more photos of a receipt. The bot acknowledges the first photo and starts a 120-second series window. Send more photos to extend the window.
 - `/done` closes the window immediately (instead of waiting 120 s).
-- Once closed, the bot extracts, classifies, converts, persists, and replies with a short confirmation card (`Чек принят: …`).
-- `/ask <question>` — personal analytics, e.g. `/ask сколько я потратил на кофе в декабре`.
+- Once closed, the bot extracts, classifies, converts, persists, and replies with a short confirmation card.
+- `/ask <question>` — personal analytics, e.g. `/ask how much did I spend on coffee in December`.
 - `/categories` — list of candidate new categories the classifier suggested (items that didn't fit the closed list). Approve by editing `taxonomy.yaml`, bumping `version`, and restarting.
 
 In a household group:
