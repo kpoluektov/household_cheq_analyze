@@ -1,0 +1,58 @@
+version: 3
+categories:
+  - id: alcohol
+    name: Alcohol
+    description: Beer, wine, spirits, pre-mixed alcoholic drinks
+    examples: [wheat beer, lager, ipa, red wine, white wine, vodka, whisky, aperol]
+  - id: beverages
+    name: Beverages
+    description: Non-alcoholic drinks — water, juice, soda, ready-to-drink tea/coffee
+    examples: [mineral water, orange juice, cola, iced tea, lemonade, apple spritzer]
+  - id: coffee_tea
+    name: Coffee & Tea
+    description: Coffee beans/grounds and loose or bagged tea for brewing at home
+    examples: [coffee beans, ground coffee, black tea, green tea, herbal tea]
+  - id: dairy_eggs
+    name: Dairy & Eggs
+    description: Milk, cheese, yoghurt, cream, butter, quark, cottage cheese, eggs
+    examples: [milk, cheese, yoghurt, quark, butter, cream, eggs]
+  - id: meat_fish
+    name: Meat & Fish
+    description: Fresh/cured meat, poultry, sausages, deli slices, fish, seafood, shrimp
+    examples: [salami, chicken breast, pork, ham, deli slices, salmon, tuna, shrimp, prawns]
+  - id: bakery
+    name: Bakery
+    description: Bread, rolls, buns, pastries, sandwiches, cakes
+    examples: [bread, rolls, buns, baguette, sandwich, croissant, cake, pastry]
+  - id: fresh_produce
+    name: Fresh Produce
+    description: Fresh fruit and vegetables (loose or packed), herbs, mushrooms, potatoes
+    examples: [potatoes, tomatoes, apples, bananas, cherries, mushrooms, lettuce, onions, fresh herbs]
+  - id: frozen
+    name: Frozen & Ready Meals
+    description: Frozen food and ready-made meals (chilled or ambient)
+    examples: [frozen pizza, frozen fries, frozen vegetables, ready meal, dumplings]
+  - id: pantry
+    name: Pantry
+    description: Rice, pasta, flour, grains, legumes, canned goods, sugar, salt
+    examples: [rice, pasta, flour, sugar, salt, canned tomatoes, lentils, beans]
+  - id: sweets_snacks
+    name: Sweets & Snacks
+    description: Chocolate, candy, chips, cookies, nuts, trail mix, popcorn, snack bars
+    examples: [chocolate, candy, chips, cookies, trail mix, popcorn, nuts, snack bar]
+  - id: spices_oils
+    name: Spices, Sauces & Oils
+    description: Spices, herbs, sauces, cooking oils, vinegar, condiments
+    examples: [olive oil, ketchup, oregano, balsamic vinegar, soy sauce, mustard, salt-free spice mix]
+  - id: household_hygiene
+    name: Household & Hygiene
+    description: Cleaning supplies, laundry detergent, personal hygiene, cosmetics
+    examples: [laundry detergent, dish soap, toothpaste, shower gel, shampoo, toilet paper]
+  - id: household_goods
+    name: Household Goods & Non-Food
+    description: Kitchenware, batteries, electronics, stationery, clothing, textiles, toys
+    examples: [paper towels, batteries, socks, usb cable, notebook, toy]
+  - id: other
+    name: Other
+    description: Deposit (bottle/can deposit, "Pfand"), service charges, anything that doesn't fit the categories above
+    examples: [bottle deposit, can deposit, service fee, empty-container deposit]

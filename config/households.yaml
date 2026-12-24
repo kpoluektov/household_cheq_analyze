@@ -1,0 +1,5 @@
+households:
+  - id: 1
+    name: Default
+    members: []   # Telegram user_ids
+    chats: []     # Telegram group chat_ids where the bot is present (for analytics only, not ingestion)
